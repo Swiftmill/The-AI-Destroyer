@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>My Local AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>My Local AI</h1>
+    <p>Assistant local qui apprend uniquement de vos ordres.</p>
+  </header>
+  <main>
+    <section class="chat-panel">
+      <div class="chat-window" id="chat-window"></div>
+      <form id="chat-form">
+        <input type="text" id="chat-input" placeholder="Votre message" autocomplete="off" required>
+        <label class="toggle">
+          <input type="checkbox" id="allow-web"> Autoriser web
+        </label>
+        <button type="submit">Envoyer</button>
+      </form>
+      <button id="learn-button" class="hidden">Apprendre maintenant</button>
+    </section>
+    <section class="tabs">
+      <div class="tab-buttons">
+        <button data-target="rules" class="active">Règles</button>
+        <button data-target="aliases">Alias</button>
+        <button data-target="facts">Sujets</button>
+        <button data-target="memory">Mémoire</button>
+      </div>
+      <div class="tab-content active" id="rules">
+        <h2>Règles</h2>
+        <form id="rule-form">
+          <input type="text" id="rule-if" placeholder="Si le message contient..." required>
+          <input type="text" id="rule-reply" placeholder="Répondre..." required>
+          <button type="submit">Ajouter</button>
+        </form>
+        <ul id="rules-list"></ul>
+      </div>
+      <div class="tab-content" id="aliases">
+        <h2>Alias</h2>
+        <form id="alias-form">
+          <input type="text" id="alias-key" placeholder="Alias (ex: yt)" required>
+          <input type="text" id="alias-value" placeholder="Canon (ex: youtube)" required>
+          <button type="submit">Enregistrer</button>
+        </form>
+        <ul id="alias-list"></ul>
+      </div>
+      <div class="tab-content" id="facts">
+        <h2>Sujets appris</h2>
+        <input type="text" id="fact-filter" placeholder="Filtrer par sujet">
+        <button id="refresh-facts">Actualiser</button>
+        <div id="facts-container"></div>
+      </div>
+      <div class="tab-content" id="memory">
+        <h2>Mémoire</h2>
+        <textarea id="memory-notes" rows="6" placeholder="Notes"></textarea>
+        <textarea id="memory-preferences" rows="6" placeholder='Préférences (JSON)'></textarea>
+        <button id="save-memory">Sauvegarder</button>
+        <div class="memory-status" id="memory-status"></div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
